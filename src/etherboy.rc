@@ -1,0 +1,146 @@
+#include <windows.h>
+
+ETHERBOY95 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "Choose &Adapter...\tCtrl+A", 202
+        MENUITEM "&Preferences...", 10023
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tCtrl+X", 100
+    END
+    POPUP "&Hosts"
+    BEGIN
+        MENUITEM "&Host List\tCtrl+H", 125
+        MENUITEM "&Name Table Editor\tCtrl+N", 129
+        MENUITEM SEPARATOR
+        POPUP "&Map Labels"
+        BEGIN
+            MENUITEM "&Best Identifier\tCtrl+5", 7130
+            MENUITEM "&Local Name\tCtrl+4", 118
+            MENUITEM "&IP Name\tCtrl+3", 7129
+            MENUITEM "IP &Address\tCtrl+2", 7119
+            MENUITEM "&MAC Address\tCtrl+1", 119
+        END
+        MENUITEM "Show &Manufacturer\tCtrl+M", 120
+    END
+    POPUP "&Traffic"
+    BEGIN
+        MENUITEM "&Bytes\tCtrl+B", 112
+        MENUITEM "&Packets\tCtrl+P", 111
+        MENUITEM SEPARATOR
+        MENUITEM "&Dynamic\tCtrl+D", 121
+        MENUITEM "&Cumulative\tCtrl+C", 122
+        MENUITEM SEPARATOR
+        MENUITEM "Top &Senders\tF6", 170
+        MENUITEM "Top &Receivers\tF7", 171
+        MENUITEM "Top &Links\tF8", 173
+        MENUITEM "Protocol Lis&t\tF10", 174
+        POPUP "Protocols on &Map"
+        BEGIN
+            MENUITEM "IPv4",1800,CHECKED
+            MENUITEM "IPv6",1801,CHECKED
+            MENUITEM "ARP",1802,CHECKED
+            MENUITEM "IPX",1803,CHECKED
+            MENUITEM "AppleTalk",1804,CHECKED
+            MENUITEM "Other",1805,CHECKED
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Traffic T&hresholds...",11199
+        MENUITEM "Alarm &Counts",172
+    END
+    POPUP "&Reports"
+    BEGIN
+        MENUITEM "&Host Report\tCtrl+F1", 175
+        MENUITEM "&Statistics Report\tCtrl+F2", 177
+        MENUITEM "&Alarm History\tCtrl+F3",176
+    END
+END
+
+EBACCELERATORS ACCELERATORS
+BEGIN
+    "A",202,VIRTKEY,CONTROL
+    "X",100,VIRTKEY,CONTROL
+    "H",125,VIRTKEY,CONTROL
+    "N",129,VIRTKEY,CONTROL
+    "1",119,VIRTKEY,CONTROL
+    "2",7119,VIRTKEY,CONTROL
+    "3",7129,VIRTKEY,CONTROL
+    "4",118,VIRTKEY,CONTROL
+    "5",7130,VIRTKEY,CONTROL
+    "M",120,VIRTKEY,CONTROL
+    "B",112,VIRTKEY,CONTROL
+    "P",111,VIRTKEY,CONTROL
+    "D",121,VIRTKEY,CONTROL
+    "C",122,VIRTKEY,CONTROL
+    VK_F6,170,VIRTKEY
+    VK_F7,171,VIRTKEY
+    VK_F8,173,VIRTKEY
+    VK_F10,174,VIRTKEY
+    VK_F1,175,VIRTKEY,CONTROL
+    VK_F2,177,VIRTKEY,CONTROL
+    VK_F3,176,VIRTKEY,CONTROL
+END
+
+1400 DIALOGEX 0,0,220,117
+STYLE DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Traffic Thresholds"
+FONT 9,"Segoe UI"
+BEGIN
+    LTEXT "Alarm when the adapter reaches a threshold.",-1,10,9,200,11
+    LTEXT "KiB per second",-1,10,30,110,12
+    EDITTEXT 1400,127,27,81,14,ES_AUTOHSCROLL
+    LTEXT "Packets per second",-1,10,49,110,12
+    EDITTEXT 1401,127,46,81,14,ES_AUTOHSCROLL
+    LTEXT "Link load (%)",-1,10,68,110,12
+    EDITTEXT 1402,127,65,81,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON "Apply",IDOK,91,91,55,15
+    PUSHBUTTON "Cancel",IDCANCEL,152,91,55,15
+END
+
+8253 DIALOGEX 0,0,270,160
+STYLE DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Capture Interface"
+FONT 9,"Segoe UI"
+BEGIN
+    LTEXT "Select the interface to monitor", -1,10,10,250,12
+    CONTROL "",1000,"SysListView32",0x50010005 | WS_BORDER,10,26,250,101
+    DEFPUSHBUTTON "Monitor",IDOK,142,136,58,15
+    PUSHBUTTON "Cancel",IDCANCEL,202,136,58,15
+END
+
+17200 DIALOGEX 0,0,235,74
+STYLE DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Edit Local Name"
+FONT 9,"Segoe UI"
+BEGIN
+    LTEXT "Device name", -1,10,9,215,11
+    EDITTEXT 17205,10,24,215,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON "Save",IDOK,106,49,57,15
+    PUSHBUTTON "Cancel",IDCANCEL,168,49,57,15
+END
+
+12005 DIALOGEX 0,0,238,74
+STYLE DS_CONTROL | DS_SHELLFONT | WS_CHILD | WS_CAPTION
+CAPTION "Hostnames"
+FONT 9,"Segoe UI"
+BEGIN
+    AUTOCHECKBOX "Look up IP names with reverse DNS",11700,10,13,218,15
+END
+
+REPORT MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Export...",10001
+        MENUITEM "&Print...",10000
+        MENUITEM SEPARATOR
+        MENUITEM "&Close",10005
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Copy",10002
+        MENUITEM "Select &All",10003
+        MENUITEM "&Find...",10004
+    END
+END
